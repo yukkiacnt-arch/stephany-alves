@@ -129,6 +129,33 @@ body:before{z-index:0;background:repeating-linear-gradient(125deg,transparent 0 
 @keyframes burst{from{opacity:.95;transform:translate(-50%,-50%) rotate(45deg) scale(1)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(100deg) scale(.12)}}
 @media(max-width:480px){.shell{padding:24px 17px 28px}.links-header .avatar{width:75px;height:75px;margin-bottom:12px}.links-header .name{font-size:clamp(38px,10.4vw,54px)}.links-header .sub{font-size:15px;margin:13px 0 20px}.link-list{gap:12px}.link{padding:14px 12px;min-height:85px;gap:10px;border-radius:18px}.link strong{font-size:16px}.link small{font-size:13px;line-height:1.48}.link .link-icon{width:42px;height:42px;flex-basis:42px}.link .end{width:21px;height:21px;font-size:11px}.link.instagram-card{min-height:116px!important}.instagram-card strong{font-size:14px!important}.instagram-card small{font-size:12px}.discount{font-size:10px;padding:4px 6px}.fatal-heading{column-gap:6px}.footer{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){.avatar:before,.link.fatal,#welcome.unlocking,.unlock-burst i{animation:none!important}.link{transform:none!important;transition:none!important}.link:after{display:none}}
+
+/* Transição conceitual: uma onda de cerejas de vidro rubi. */
+.cherry-stage{position:fixed;inset:0;overflow:hidden;z-index:100;pointer-events:auto;isolation:isolate}
+.cherry-stage:before{content:"";position:absolute;inset:-10% -20%;background:linear-gradient(110deg,transparent 7%,#a82b5b55 21%,#301019ef 39%,#a11a46ef 51%,#ed467080 65%,transparent 85%);filter:blur(30px);animation:cherry-curtain 1.38s cubic-bezier(.24,.64,.34,1) both}
+.cherry-stage:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#ff81ad34,transparent 68%);animation:cherry-flash 1.35s ease both;pointer-events:none}
+.cherry-fly{position:absolute;top:var(--top);left:0;width:var(--size);height:var(--size);animation:cherry-flight var(--duration) cubic-bezier(.26,.66,.37,1) var(--delay) both;filter:drop-shadow(0 9px 12px #21000c80) drop-shadow(0 0 9px #ff3f7277);will-change:transform;z-index:2}
+.cherry-pair{position:absolute;inset:0;transform:rotate(var(--tilt))}
+.cherry-berry{position:absolute;width:46%;height:46%;bottom:5%;background:radial-gradient(ellipse at 30% 22%,#ffd4de 0%,#ff7a9f 8%,#f94073 17%,#c51549 47%,#730d30 81%,#3b071d 100%);border:1px solid #ffb4cb95;border-radius:50% 52% 47% 51%;box-shadow:inset 0 -5px 9px #51041e80,inset 0 1px 4px #ffb8cd88}
+.cherry-berry.one{left:7%;bottom:7%;transform:rotate(-15deg)}
+.cherry-berry.two{right:4%;bottom:1%;transform:rotate(13deg)}
+.cherry-stem{position:absolute;top:13%;width:38%;height:49%;border:0;border-top:3px solid #8cb788;border-radius:75% 60% 0 0;transform-origin:top center;filter:drop-shadow(0 1px 1px #19241c);z-index:0}
+.cherry-stem.one{left:24%;border-left:3px solid #6c9f79;transform:rotate(-20deg)}
+.cherry-stem.two{left:44%;border-right:3px solid #a0c197;transform:rotate(16deg)}
+.cherry-leaf{position:absolute;top:5%;left:46%;width:27%;height:14%;background:linear-gradient(135deg,#c2e1b4,#548956 60%,#294d37);border:1px solid #b6d4a9a0;border-radius:100% 0 100% 0;transform:rotate(-23deg);z-index:1;box-shadow:inset 0 1px #ebffdc85}
+.cherry-star{position:absolute;top:var(--top);left:0;width:var(--size);height:var(--size);background:linear-gradient(140deg,#fff9ef,#ffc2df);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 62%,50% 100%,37% 63%,0 50%,37% 36%);filter:drop-shadow(0 0 9px #ffb6da);animation:cherry-flight var(--duration) cubic-bezier(.26,.66,.37,1) var(--delay) both;z-index:3}
+@keyframes cherry-curtain{0%{transform:translateX(-105%) skewX(-9deg);opacity:0}20%{opacity:.95}49%{transform:translateX(0%) skewX(-9deg);opacity:1}85%{opacity:.8}100%{transform:translateX(105%) skewX(-9deg);opacity:0}}
+@keyframes cherry-flight{0%{transform:translate3d(calc(-1 * var(--size) - 30px),0,0) rotate(-30deg) scale(.8);opacity:0}12%{opacity:1}52%{transform:translate3d(48vw,var(--lift),0) rotate(16deg) scale(1.04);opacity:1}90%{opacity:1}100%{transform:translate3d(calc(100vw + var(--size) + 30px),calc(var(--lift) * .5),0) rotate(75deg) scale(.9);opacity:0}}
+@keyframes cherry-flash{0%,100%{opacity:0}45%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cherry-stage{display:none}}
+
+/* Feedback tátil e brilho progressivo no gesto de desbloqueio. */
+.slider{--pressure:0;--glow-alpha:0.12}
+.slider.dragging .thumb{filter:brightness(calc(1 + var(--pressure)*.18));box-shadow:0 0 18px rgba(255,100,157,var(--glow-alpha)),0 6px 20px #0005,inset 0 1px #fff9}
+.slider.dragging{box-shadow:0 0 36px rgba(255,67,133,var(--glow-alpha)),0 15px 38px #0005,inset 0 1px #ffe1ee4f}
+.slider.haptic-pulse .thumb{animation:haptic-highlight .16s ease-out}
+@keyframes haptic-highlight{0%{filter:brightness(1.35);box-shadow:0 0 25px #ffafd7aa,inset 0 1px #fff9}100%{filter:brightness(calc(1 + var(--pressure)*.18));}}
+@media(prefers-reduced-motion:reduce){.slider.haptic-pulse .thumb{animation:none!important}}
 </style>
 </head>
 <body><div class="atmosphere" aria-hidden="true"><div class="aurora aurora-a"></div><div class="aurora aurora-b"></div><div class="aurora aurora-c"></div><div class="star-field"><i class="spark" style="--left:7%;--top:12%;--size:16px;--speed:8s;--delay:-2s"></i><i class="spark" style="--left:18%;--top:29%;--size:9px;--speed:10s;--delay:-5s"></i><i class="dot" style="--left:10%;--top:57%;--size:5px;--speed:9s;--delay:-3s"></i><i class="spark" style="--left:25%;--top:80%;--size:13px;--speed:11s;--delay:-6s"></i><i class="dot" style="--left:7%;--top:89%;--size:7px;--speed:8s;--delay:-4s"></i><i class="spark" style="--left:91%;--top:8%;--size:9px;--speed:9s;--delay:-4s"></i><i class="spark" style="--left:77%;--top:18%;--size:15px;--speed:10s;--delay:-2s"></i><i class="dot" style="--left:91%;--top:42%;--size:7px;--speed:12s;--delay:-5s"></i><i class="spark" style="--left:82%;--top:60%;--size:12px;--speed:9s;--delay:-1s"></i><i class="spark" style="--left:94%;--top:78%;--size:18px;--speed:13s;--delay:-5s"></i><i class="dot" style="--left:71%;--top:91%;--size:6px;--speed:8s;--delay:-3s"></i><i class="dot" style="--left:29%;--top:9%;--size:7px;--speed:10s;--delay:-6s"></i><i class="dot" style="--left:36%;--top:92%;--size:5px;--speed:11s;--delay:-4s"></i><i class="dot" style="--left:2%;--top:37%;--size:4px;--speed:8s;--delay:-2s"></i><i class="dot" style="--left:96%;--top:23%;--size:5px;--speed:11s;--delay:-5s"></i><i class="dot" style="--left:13%;--top:73%;--size:6px;--speed:10s;--delay:-7s"></i></div></div><main class="shell"><span class="ornament o1" aria-hidden="true"></span><span class="ornament o2" aria-hidden="true"></span>
@@ -157,19 +184,42 @@ body:before{z-index:0;background:repeating-linear-gradient(125deg,transparent 0 
 <footer class="footer">Stephany Alves</footer></main>
 <script>
 const welcome=document.querySelector('#welcome'),links=document.querySelector('#links'),slider=document.querySelector('#slide'),back=document.querySelector('#back'),status=document.querySelector('#status');let start=0,drag=false,moved=false,ignoreClick=false,offset=0;
-function pos(x){const max=slider.clientWidth-68;offset=Math.max(0,Math.min(x,max));slider.style.setProperty('--x',offset+'px');slider.style.setProperty('--progress',(max>0?offset/max*100:0)+'%');}
+let touchGesture=false,hapticStep=-1,pulseTimer=0;
+const hapticMilestones=[.15,.35,.55,.70,.79,.90,.99],hapticLengths=[8,10,13,17,21,25,29];
+function vibrateSafe(pattern){if(!touchGesture||typeof navigator.vibrate!=='function')return;try{navigator.vibrate(pattern)}catch(_){}}
+function flashSlider(){slider.classList.remove('haptic-pulse');void slider.offsetWidth;slider.classList.add('haptic-pulse');clearTimeout(pulseTimer);pulseTimer=setTimeout(()=>slider.classList.remove('haptic-pulse'),170)}
+function pos(x){const max=Math.max(0,slider.clientWidth-68);offset=Math.max(0,Math.min(x,max));const ratio=max>0?offset/max:0;slider.style.setProperty('--x',offset+'px');slider.style.setProperty('--progress',(ratio*100)+'%');slider.style.setProperty('--pressure',ratio.toFixed(3));slider.style.setProperty('--glow-alpha',(.12+ratio*.46).toFixed(3));if(drag){let step=-1;for(let i=0;i<hapticMilestones.length;i++)if(ratio>=hapticMilestones[i])step=i;if(step>hapticStep){hapticStep=step;if(step>=0){vibrateSafe(hapticLengths[step]);flashSlider()}}}}
+
 let opening=false;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-function show(){if(opening||welcome.hidden)return;opening=true;pos(slider.clientWidth-68);
-const finish=()=>{welcome.hidden=true;welcome.classList.remove('unlocking');links.hidden=false;document.querySelector('#links-title').focus({preventScroll:true});window.scrollTo(0,0);opening=false;pos(0)};
-if(reduced.matches){finish();return}
-const rect=slider.getBoundingClientRect();const burst=document.createElement('div');burst.className='unlock-burst';burst.setAttribute('aria-hidden','true');
-for(let i=0;i<24;i++){const particle=document.createElement('i'),angle=i*Math.PI*2/24,dist=70+(i%5)*22;particle.style.setProperty('--bx',(rect.left+rect.width/2)+'px');particle.style.setProperty('--by',(rect.top+rect.height/2)+'px');particle.style.setProperty('--dx',Math.cos(angle)*dist+'px');particle.style.setProperty('--dy',Math.sin(angle)*dist*.72+'px');particle.style.setProperty('--sz',(3+i%4)+'px');burst.append(particle)}document.body.append(burst);welcome.classList.add('unlocking');setTimeout(finish,480);setTimeout(()=>burst.remove(),650)}
+function show(){
+ if(opening||welcome.hidden)return;opening=true;vibrateSafe([32,28,18]);flashSlider();pos(slider.clientWidth-68);
+ const finish=()=>{welcome.hidden=true;welcome.classList.remove('unlocking');links.hidden=false;document.querySelector('#links-title').focus({preventScroll:true});window.scrollTo(0,0);pos(0)};
+ if(reduced.matches){finish();opening=false;return}
+ const stage=document.createElement('div');stage.className='cherry-stage';stage.setAttribute('aria-hidden','true');
+ const mobile=window.innerWidth<500;
+ const rows=[8,25,43,60,78,16,34,52,69,87,3,29,55,76,91];
+ for(let i=0;i<rows.length;i++){
+   const cherry=document.createElement('div');cherry.className='cherry-fly';
+   const size=(mobile?62:88)+(i%4)*(mobile?11:17);
+   cherry.style.setProperty('--top',rows[i]+'%');cherry.style.setProperty('--size',size+'px');
+   cherry.style.setProperty('--delay',((i%5)*.043+Math.floor(i/5)*.05)+'s');
+   cherry.style.setProperty('--duration',(1.12+(i%3)*.065)+'s');
+   cherry.style.setProperty('--lift',((i%2?1:-1)*(18+(i%4)*12))+'px');
+   cherry.style.setProperty('--tilt',((i%3-1)*14)+'deg');
+   cherry.innerHTML='<div class="cherry-pair"><span class="cherry-stem one"></span><span class="cherry-stem two"></span><span class="cherry-leaf"></span><span class="cherry-berry one"></span><span class="cherry-berry two"></span></div>';
+   stage.appendChild(cherry)
+ }
+ for(let i=0;i<18;i++){const spark=document.createElement('i');spark.className='cherry-star';spark.style.setProperty('--top',((i*17+5)%100)+'%');spark.style.setProperty('--size',(5+(i%4)*3)+'px');spark.style.setProperty('--delay',((i%6)*.06)+'s');spark.style.setProperty('--duration',(1+(i%4)*.075)+'s');spark.style.setProperty('--lift',(i%2?'-26px':'34px'));stage.appendChild(spark)}
+ document.body.appendChild(stage);welcome.classList.add('unlocking');
+ setTimeout(finish,630);
+ setTimeout(()=>{stage.remove();opening=false;},1550);
+}
 if(window.matchMedia('(hover: hover) and (pointer: fine)').matches&&!reduced.matches){document.querySelectorAll('.link').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');card.style.setProperty('--rx',((.5-y)*3)+'deg');card.style.setProperty('--ry',((x-.5)*4)+'deg')});card.addEventListener('pointerleave',()=>{for(const v of ['--mx','--my','--rx','--ry'])card.style.removeProperty(v)})})}
-function reset(){links.hidden=true;welcome.hidden=false;status.textContent='';slider.focus();pos(0)}
-slider.addEventListener('pointerdown',e=>{if(e.button!==0||opening)return;drag=true;moved=false;start=e.clientX;slider.classList.add('dragging');slider.setPointerCapture(e.pointerId)});
+function reset(){touchGesture=false;hapticStep=-1;links.hidden=true;welcome.hidden=false;status.textContent='';slider.focus();pos(0)}
+slider.addEventListener('pointerdown',e=>{if(e.button!==0||opening)return;touchGesture=e.pointerType==='touch';hapticStep=-1;drag=true;moved=false;start=e.clientX;slider.classList.add('dragging');slider.setPointerCapture(e.pointerId)});
 slider.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-start;if(Math.abs(d)>5)moved=true;pos(d)});
 slider.addEventListener('pointerup',()=>{if(!drag)return;drag=false;slider.classList.remove('dragging');const max=slider.clientWidth-68;ignoreClick=moved;if(offset>=max*.79)show();else pos(0)});
-slider.addEventListener('pointercancel',()=>{drag=false;ignoreClick=false;slider.classList.remove('dragging');pos(0)});
+slider.addEventListener('pointercancel',()=>{vibrateSafe(0);touchGesture=false;hapticStep=-1;drag=false;ignoreClick=false;slider.classList.remove('dragging');pos(0)});
 slider.addEventListener('click',e=>{if(ignoreClick){ignoreClick=false;return}show()});back.addEventListener('click',reset);
 document.querySelector('#share').addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:document.title,url:location.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);status.textContent='Link copiado!'}else{status.textContent=location.href}}catch(e){if(e.name!=='AbortError')status.textContent='Não foi possível compartilhar. Copie o endereço do navegador.'}});
 </script></body></html>
